@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-dashboar-3052807b-108c-4e6b-abb9-820017d2e161</string>
+    <string name="recaptcha_site_key" translatable="false">6LeOdE0uAAAAAC3zf7anIvZ8kMMsQVChk01g298G</string>
+</resources>

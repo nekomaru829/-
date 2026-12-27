@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.cityKey is string && data.cityKey.size() >= 1 && data.cityKey.size() <= 120 &&
+        data.cityName is string && data.cityName.size() >= 1 && data.cityName.size() <= 120 &&
+        data.cityLat is number && data.cityLat >= -90 && data.cityLat <= 90 &&
+        data.cityLon is number && data.cityLon >= -180 && data.cityLon <= 180 &&
+        data.rssUrl is string && data.rssUrl.size() >= 1 && data.rssUrl.size() <= 500 &&
+        data.stepsGoal is int && data.stepsGoal >= 100 && data.stepsGoal <= 100000 &&
+        data.caloriesGoalKcal is int && data.caloriesGoalKcal >= 50 && data.caloriesGoalKcal <= 10000 &&
+        data.activeMinutesGoal is int && data.activeMinutesGoal >= 5 && data.activeMinutesGoal <= 600 &&
+        data.sleepGoalMinutes is int && data.sleepGoalMinutes >= 180 && data.sleepGoalMinutes <= 720 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUserTask(data, userId) {
+      return data.userId is string && data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        (!('dueIsoDate' in data) || (data.dueIsoDate is string && data.dueIsoDate.size() <= 20)) &&
+        (!('dueTimeLabel' in data) || (data.dueTimeLabel is string && data.dueTimeLabel.size() <= 16)) &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000)) &&
+        data.completed is bool &&
+        data.listName is string && data.listName.size() >= 1 && data.listName.size() <= 80 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll([
+          'userId', 'cityKey', 'cityName', 'cityLat', 'cityLon', 'rssUrl',
+          'stepsGoal', 'caloriesGoalKcal', 'activeMinutesGoal', 'sleepGoalMinutes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'cityKey', 'cityName', 'cityLat', 'cityLon', 'rssUrl',
+          'stepsGoal', 'caloriesGoalKcal', 'activeMinutesGoal', 'sleepGoalMinutes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidUserPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserPreferences(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'cityKey', 'cityName', 'cityLat', 'cityLon', 'rssUrl',
+          'stepsGoal', 'caloriesGoalKcal', 'activeMinutesGoal', 'sleepGoalMinutes',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /tasks/{taskId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(taskId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(taskId) &&
+          incoming().keys().hasAll(['userId', 'title', 'completed', 'listName', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'title', 'dueIsoDate', 'dueTimeLabel', 'notes',
+            'completed', 'listName', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidUserTask(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(taskId) &&
+          isValidUserTask(incoming(), userId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'dueIsoDate', 'dueTimeLabel', 'notes',
+            'completed', 'listName', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(taskId);
+      }
+    }
+  }
+}

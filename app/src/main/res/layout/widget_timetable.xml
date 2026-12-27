@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_taupe"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- PillSectionHeader -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="26dp"
+        android:background="@drawable/widget_bg_header_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="予定"
+            android:textColor="#493F39"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_tt_header_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="時間割"
+            android:textColor="#493F39"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- EspressoCard matching TimetableCardBody -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_bg_espresso"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="9dp">
+
+        <!-- Weekday selector strip (月 火 水 木 金) + optional badges below -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_tt_day_1"
+                android:layout_width="28dp"
+                android:layout_height="20dp"
+                android:gravity="center"
+                android:text="月"
+                android:textColor="#B8AA97"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/widget_tt_day_2"
+                android:layout_width="28dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:text="火"
+                android:textColor="#B8AA97"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/widget_tt_day_3"
+                android:layout_width="28dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:text="水"
+                android:textColor="#B8AA97"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/widget_tt_day_4"
+                android:layout_width="28dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:text="木"
+                android:textColor="#B8AA97"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/widget_tt_day_5"
+                android:layout_width="28dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:text="金"
+                android:textColor="#B8AA97"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+        <!-- Next-week & 【行事】 badge pills directly below weekdays -->
+        <LinearLayout
+            android:id="@+id/widget_tt_badges_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/widget_tt_next_week_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/widget_bg_tag_pill"
+                android:paddingStart="9dp"
+                android:paddingTop="1.5dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="1.5dp"
+                android:text="来週"
+                android:textColor="#ECE4D8"
+                android:textSize="9.5sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/widget_tt_event_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/widget_bg_tag_pill"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="9dp"
+                android:paddingTop="1.5dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="1.5dp"
+                android:textColor="#ECE4D8"
+                android:textSize="9.5sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_tt_empty"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="登録された時間割はありません"
+            android:textColor="#C8BAA6"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <!-- Numbered cream circle period rows -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/widget_tt_row_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_tt_num_1"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/widget_bg_cream_circle"
+                    android:gravity="center"
+                    android:textColor="#493F39"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_subj_1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#ECE4D8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_detail_1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#B8AA97"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_tt_row_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_tt_num_2"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/widget_bg_cream_circle"
+                    android:gravity="center"
+                    android:textColor="#493F39"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_subj_2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#ECE4D8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_detail_2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#B8AA97"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_tt_row_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_tt_num_3"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/widget_bg_cream_circle"
+                    android:gravity="center"
+                    android:textColor="#493F39"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_subj_3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#ECE4D8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_detail_3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#B8AA97"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_tt_row_4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_tt_num_4"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/widget_bg_cream_circle"
+                    android:gravity="center"
+                    android:textColor="#493F39"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_subj_4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#ECE4D8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_detail_4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#B8AA97"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_tt_row_5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/widget_tt_num_5"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/widget_bg_cream_circle"
+                    android:gravity="center"
+                    android:textColor="#493F39"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_subj_5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#ECE4D8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_tt_detail_5"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#B8AA97"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

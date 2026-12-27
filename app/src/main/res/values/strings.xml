@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Dash board</string>
+    <string name="widget_description">時計・天気・歩数・次の予定をまとめて表示</string>
+    <string name="widget_clock_label">時計</string>
+    <string name="widget_clock_desc">現在時刻と日付を大きく表示</string>
+    <string name="widget_timeline_label">予定（タイムライン）</string>
+    <string name="widget_timeline_desc">今日のスケジュールを一覧表示</string>
+    <string name="widget_timetable_label">時間割</string>
+    <string name="widget_timetable_desc">今日・来週の時間割と行事を一覧表示</string>
+    <string name="widget_tasks_label">タスク</string>
+    <string name="widget_tasks_desc">未完了タスクと期限を表示</string>
+    <string name="widget_activity_today_label">アクティビティ（今日）</string>
+    <string name="widget_activity_today_desc">今日の歩数・カロリー・アクティブ時間を表示</string>
+    <string name="widget_weekly_steps_label">アクティビティ（週間歩数）</string>
+    <string name="widget_weekly_steps_desc">直近7日間の歩数グラフを表示</string>
+    <string name="widget_sleep_label">アクティビティ（睡眠記録）</string>
+    <string name="widget_sleep_desc">昨夜の睡眠時間とレム睡眠ステージグラフを表示</string>
+    <string name="widget_news_label">ニュース</string>
+    <string name="widget_news_desc">最新の見出しニュースを表示</string>
+    <string name="widget_weather_label">天気</string>
+    <string name="widget_weather_desc">現在気温・降水確率・傘アドバイスを表示</string>
+</resources>

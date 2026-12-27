@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Per-user synced dashboard settings and activity goals stored under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "cityKey": {
+          "type": "string",
+          "description": "Selected weather city identifier key."
+        },
+        "cityName": {
+          "type": "string",
+          "description": "Display name of the selected weather city."
+        },
+        "cityLat": {
+          "type": "number",
+          "description": "Latitude coordinate of the selected city."
+        },
+        "cityLon": {
+          "type": "number",
+          "description": "Longitude coordinate of the selected city."
+        },
+        "rssUrl": {
+          "type": "string",
+          "description": "Selected news RSS feed URL."
+        },
+        "stepsGoal": {
+          "type": "integer",
+          "description": "Daily steps goal."
+        },
+        "caloriesGoalKcal": {
+          "type": "integer",
+          "description": "Daily calories burned goal in kcal."
+        },
+        "activeMinutesGoal": {
+          "type": "integer",
+          "description": "Daily active minutes goal."
+        },
+        "sleepGoalMinutes": {
+          "type": "integer",
+          "description": "Nightly sleep duration goal in minutes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "cityKey",
+        "cityName",
+        "cityLat",
+        "cityLon",
+        "rssUrl",
+        "stepsGoal",
+        "caloriesGoalKcal",
+        "activeMinutesGoal",
+        "sleepGoalMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserTask": {
+      "title": "UserTask",
+      "description": "Per-user dashboard task item synced under /users/{userId}/tasks/{taskId}.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title text."
+        },
+        "dueIsoDate": {
+          "type": "string",
+          "description": "Optional ISO date string (yyyy-MM-dd)."
+        },
+        "dueTimeLabel": {
+          "type": "string",
+          "description": "Optional time label (HH:mm)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional task notes."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed."
+        },
+        "listName": {
+          "type": "string",
+          "description": "Task list category name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "completed",
+        "listName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "Authenticated user's synced dashboard settings and activity goals."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/UserTask"
+      },
+      "description": "Authenticated user's synced tasks."
+    }
+  }
+}

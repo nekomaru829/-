@@ -1,0 +1,20 @@
+name = "dash-board-worker"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[vars]
+DEFAULT_RSS_FEED = "https://feeds.bbci.co.uk/japanese/rss.xml"
+GOOGLE_OAUTH_PROJECT_ID = "gen-lang-client-0123679036"
+
+# Bind KV for edge caching of Open-Meteo weather and RSS news feeds:
+# Run: npx wrangler kv namespace create DASHBOARD_KV
+[[kv_namespaces]]
+binding = "DASHBOARD_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Bind D1 for user preferences, alarms, and widget layouts:
+# Run: npx wrangler d1 create dash-board-db
+[[d1_databases]]
+binding = "DASHBOARD_DB"
+database_name = "dash-board-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

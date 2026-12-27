@@ -1,0 +1,8 @@
+{
+  "name": "Remix Dash board",
+  "description": "Googleカレンダー・時間割・タスク・ニュース・天気を一体化したレスポンシブ・パーソナルダッシュボード",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
